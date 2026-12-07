@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Anggota Baru - Ngobrol.com (asyikngobrol.com)</title>
+    <!-- Menggunakan Tailwind CSS via CDN untuk tata letak responsif dan estetika modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Menggunakan Google Font 'Plus Jakarta Sans' & 'Inter' yang ramah dan mudah dibaca -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brandPurple: '#6347D1',
+                        brandPurpleDark: '#4E34B5',
+                        brandCoral: '#FF6B6B',
+                        brandCoralDark: '#EE5253',
+                        softBg: '#F4F2FF',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi scrollbar & transisi halus untuk kenyamanan pengguna (IMK: Aesthetic & Usability) */
+        body {
+            background-color: #F4F2FF;
+            background-image: 
+                radial-gradient(circle at 12% 15%, rgba(99, 71, 209, 0.10) 0%, transparent 28%),
+                radial-gradient(circle at 88% 20%, rgba(255, 107, 107, 0.12) 0%, transparent 30%),
+                radial-gradient(circle at 85% 85%, rgba(99, 71, 209, 0.08) 0%, transparent 28%);
+        }
+
+        /* Animasi floating halus pada dekorasi ikon ABG */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(4deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Gaya custom untuk checkbox minat berbentuk pil interaktif */
+        .interest-checkbox:checked + .interest-label {
+            background-color: #EEF0FF;
+            border-color: #6347D1;
+            color: #4E34B5;
+            box-shadow: 0 2px 8px rgba(99, 71, 209, 0.15);
+        }
+        .interest-checkbox:checked + .interest-label .check-icon {
+            background-color: #6347D1;
+            border-color: #6347D1;
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased py-8 px-4 sm:px-6 lg:px-8 relative overflow-x-hidden">
+
+    <!-- Dekorasi Latar Belakang Ramah Remaja (ABG) -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 hidden md:block" aria-hidden="true">
+        <span class="absolute top-24 left-[8%] text-2xl animate-float">✨</span>
+        <span class="absolute top-44 right-[9%] text-2xl animate-float" style="animation-delay: 1s;">💬</span>
+        <span class="absolute bottom-32 left-[7%] text-2xl animate-float" style="animation-delay: 2s;">🎧</span>
+        <span class="absolute bottom-24 right-[8%] text-2xl animate-float" style="animation-delay: 1.5s;">🎨</span>
+    </div>
+
+    <!-- Kontainer Utama -->
+    <main class="relative z-10 max-w-3xl mx-auto">
+        
+        <!-- Header Brand Ngobrol.com -->
+        <header class="text-center mb-7">
+            <div class="inline-flex items-center justify-center gap-2 mb-1">
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-brandPurple">
+                    Ngobrol.com
+                </h1>
+                <!-- Ikon Gelembung Obrolan (Chat Bubbles) -->
+                <span class="inline-flex items-center -space-x-1.5" aria-hidden="true">
+                    <span class="w-7 h-7 rounded-full bg-brandPurple text-white flex items-center justify-center text-xs shadow-sm">💬</span>
+                    <span class="w-6 h-6 rounded-full bg-brandCoral text-white flex items-center justify-center text-[10px] shadow-sm mt-2">♥</span>
+                </span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-brandCoral tracking-wide">
+                asyikngobrol.com
+            </p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                Komunitas seru berita hiburan, diskusi online, chat &amp; e-card gratis!
+            </p>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800 mt-4">
+                ✨ Daftar Jadi Anggota Baru! ✨
+            </h2>
+        </header>
+
+        <!-- Kartu Formulir Pendaftaran -->
+        <section class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl shadow-indigo-950/5 border border-indigo-100/80 p-6 sm:p-9">
+            
+            <!-- Banner Informasi Singkat -->
+            <div class="mb-6 bg-indigo-50/80 border border-indigo-100 rounded-2xl p-3.5 flex items-start gap-3 text-xs sm:text-sm text-indigo-900">
+                <span class="text-lg leading-none mt-0.5">💡</span>
+                <p>
+                    Lengkapi data dirimu di bawah ini untuk bergabung di <strong>asyikngobrol.com</strong>. Kolom bertanda <span class="text-brandCoral font-bold">*</span> wajib diisi ya!
+                </p>
+            </div>
+
+            <!-- Form Utama (novalidate agar validasi kustom JS tampil rapi & informatif) -->
+            <form id="registrationForm" novalidate class="space-y-6">
+                
+                <!-- BARIS 1: User ID & Kata Sandi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Field 1: User ID (Text Box) -->
+                    <div>
+                        <label for="userId" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            User ID <span class="text-brandCoral">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="userId" 
+                            name="userId"
+                            placeholder="Contoh: r_rahma"
+                            autocomplete="username"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition"
+                            required
+                        >
+                        <p id="userIdHint" class="text-xs text-slate-500 mt-1">Minimal 4 karakter, tanpa spasi (huruf, angka, garis bawah).</p>
+                        <p id="userIdError" class="hidden text-xs font-medium text-red-600 mt-1"></p>
+                    </div>
+
+                    <!-- Field 2: Password / Kata Sandi (Password Box + Toggle Show/Hide) -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="password" class="block text-sm font-semibold text-slate-800">
+                                Kata Sandi <span class="text-brandCoral">*</span>
+                            </label>
+                            <!-- Switch Show/Hide interaktif -->
+                            <button 
+                                type="button" 
+                                id="togglePasswordBtn"
+                                aria-label="Tampilkan atau sembunyikan kata sandi"
+                                class="inline-flex items-center gap-1.5 text-xs font-medium text-brandPurple hover:text-brandPurpleDark focus:outline-none cursor-pointer"
+                            >
+                                <span id="toggleSwitchTrack" class="w-8 h-4 bg-slate-300 rounded-full relative transition-colors duration-200 inline-block">
+                                    <span id="toggleSwitchKnob" class="w-3 h-3 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-200 shadow-sm"></span>
+                                </span>
+                                <span id="togglePasswordText">Tampilkan</span>
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password"
+                                placeholder="Minimal 6 karakter"
+                                autocomplete="new-password"
+                                class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition"
+                                required
+                            >
+                            <!-- Ikon Mata di dalam input -->
+                            <button 
+                                type="button" 
+                                id="eyeIconBtn"
+                                tabindex="-1"
+                                aria-label="Toggle visibilitas sandi"
+                                class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-brandPurple transition"
+                            >
+                                <svg id="eyeOffIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                                </svg>
+                                <svg id="eyeOnIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Indikator Kekuatan Kata Sandi (Visual Feedback IMK) -->
+                        <div class="mt-1.5 flex items-center gap-2">
+                            <div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div id="strengthBar" class="h-full w-0 bg-red-400 transition-all duration-300"></div>
+                            </div>
+                            <span id="strengthLabel" class="text-[11px] font-medium text-slate-400">Kekuatan sandi</span>
+                        </div>
+                        <p id="passwordError" class="hidden text-xs font-medium text-red-600 mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- BARIS 2: Nama Lengkap & Tanggal Lahir -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Field 3: Nama Lengkap (Text Box) -->
+                    <div>
+                        <label for="fullName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            Nama Lengkap <span class="text-brandCoral">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName"
+                            placeholder="Nama lengkapmu"
+                            autocomplete="name"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition"
+                            required
+                        >
+                        <p id="fullNameError" class="hidden text-xs font-medium text-red-600 mt-1"></p>
+                    </div>
+
+                    <!-- Field 4: Tanggal Lahir (3 Dropdowns: DD / MM / YYYY) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            Tanggal Lahir <span class="text-brandCoral">*</span>
+                        </label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <select id="birthDay" aria-label="Tanggal Lahir" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition cursor-pointer">
+                                    <option value="">DD</option>
+                                </select>
+                                <span class="block text-[11px] text-slate-400 mt-1 pl-1">Tanggal</span>
+                            </div>
+                            <div>
+                                <select id="birthMonth" aria-label="Bulan Lahir" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition cursor-pointer">
+                                    <option value="">Bulan</option>
+                                    <option value="Januari">Januari</option>
+                                    <option value="Februari">Februari</option>
+                                    <option value="Maret">Maret</option>
+                                    <option value="April">April</option>
+                                    <option value="Mei">Mei</option>
+                                    <option value="Juni">Juni</option>
+                                    <option value="Juli">Juli</option>
+                                    <option value="Agustus">Agustus</option>
+                                    <option value="September">September</option>
+                                    <option value="Oktober">Oktober</option>
+                                    <option value="November">November</option>
+                                    <option value="Desember">Desember</option>
+                                </select>
+                                <span class="block text-[11px] text-slate-400 mt-1 pl-1">Bulan</span>
+                            </div>
+                            <div>
+                                <select id="birthYear" aria-label="Tahun Lahir" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition cursor-pointer">
+                                    <option value="">YYYY</option>
+                                </select>
+                                <span class="block text-[11px] text-slate-400 mt-1 pl-1">Tahun</span>
+                            </div>
+                        </div>
+                        <p id="dobError" class="hidden text-xs font-medium text-red-600 mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- BARIS 3: Alamat Kota & Provinsi / Negara Bagian -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Field 5: Alamat Kota (Text Box) -->
+                    <div>
+                        <label for="city" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            Alamat Kota <span class="text-brandCoral">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="city" 
+                            name="city"
+                            placeholder="Contoh: Bandung, Padang, Jakarta"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition"
+                            required
+                        >
+                        <p id="cityError" class="hidden text-xs font-medium text-red-600 mt-1"></p>
+                    </div>
+
+                    <!-- Field 6: Provinsi / Negara Bagian (Dropdown / Combo Box) -->
+                    <div>
+                        <label for="province" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            Provinsi / Negara Bagian <span class="text-brandCoral">*</span>
+                        </label>
+                        <select 
+                            id="province" 
+                            name="province"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition cursor-pointer"
+                            required
+                        >
+                            <option value="">Pilih Provinsi / Negara Bagian</option>
+                            <option value="Aceh">Aceh</option>
+                            <option value="Sumatera Utara">Sumatera Utara</option>
+                            <option value="Sumatera Barat">Sumatera Barat</option>
+                            <option value="Riau">Riau</option>
+                            <option value="Kepulauan Riau">Kepulauan Riau</option>
+                            <option value="Jambi">Jambi</option>
+                            <option value="Sumatera Selatan">Sumatera Selatan</option>
+                            <option value="Bengkulu">Bengkulu</option>
+                            <option value="Lampung">Lampung</option>
+                            <option value="DKI Jakarta">DKI Jakarta</option>
+                            <option value="Jawa Barat">Jawa Barat</option>
+                            <option value="Banten">Banten</option>
+                            <option value="Jawa Tengah">Jawa Tengah</option>
+                            <option value="DI Yogyakarta">DI Yogyakarta</option>
+                            <option value="Jawa Timur">Jawa Timur</option>
+                            <option value="Bali">Bali</option>
+                            <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
+                            <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+                            <option value="Kalimantan Barat">Kalimantan Barat</option>
+                            <option value="Kalimantan Tengah">Kalimantan Tengah</option>
+                            <option value="Kalimantan Selatan">Kalimantan Selatan</option>
+                            <option value="Kalimantan Timur">Kalimantan Timur</option>
+                            <option value="Sulawesi Utara">Sulawesi Utara</option>
+                            <option value="Sulawesi Tengah">Sulawesi Tengah</option>
+                            <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+                            <option value="Maluku">Maluku</option>
+                            <option value="Papua">Papua</option>
+                            <option value="Luar Negeri (Negara Bagian Lainnya)">Luar Negeri (Negara Bagian Lainnya)</option>
+                        </select>
+                        <p id="provinceError" class="hidden text-xs font-medium text-red-600 mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- BARIS 4: Negara & Kode Pos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Field 7: Negara (Dropdown defaulted to Indonesia) -->
+                    <div>
+                        <label for="country" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            Negara <span class="text-brandCoral">*</span>
+                        </label>
+                        <select 
+                            id="country" 
+                            name="country"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition cursor-pointer"
+                            required
+                        >
+                            <option value="Indonesia" selected>Indonesia</option>
+                            <option value="Malaysia">Malaysia</option>
+                            <option value="Singapura">Singapura</option>
+                            <option value="Brunei Darussalam">Brunei Darussalam</option>
+                            <option value="Jepang">Jepang</option>
+                            <option value="Korea Selatan">Korea Selatan</option>
+                            <option value="Australia">Australia</option>
+                            <option value="Amerika Serikat">Amerika Serikat</option>
+                            <option value="Negara Lainnya">Negara Lainnya</option>
+                        </select>
+                    </div>
+
+                    <!-- Field 8: Kode Pos (Numeric Text Box) -->
+                    <div>
+                        <label for="postalCode" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            Kode Pos <span class="text-brandCoral">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="postalCode" 
+                            name="postalCode"
+                            inputmode="numeric"
+                            maxlength="10"
+                            placeholder="Contoh: 40132"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition"
+                            required
+                        >
+                        <p id="postalCodeError" class="hidden text-xs font-medium text-red-600 mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- BARIS 5: Jenis Kelamin & Alamat E-mail -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+                    <!-- Field 9: Jenis Kelamin (Radio Button) -->
+                    <div>
+                        <span class="block text-sm font-semibold text-slate-800 mb-2">
+                            Jenis Kelamin <span class="text-brandCoral">*</span>
+                        </span>
+                        <div class="flex flex-wrap gap-3">
+                            <label class="flex-1 min-w-[125px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-300 hover:border-brandPurple cursor-pointer transition bg-white">
+                                <input 
+                                    type="radio" 
+                                    name="gender" 
+                                    value="Laki-laki" 
+                                    class="w-4 h-4 text-brandPurple accent-[#6347D1] cursor-pointer"
+                                    required
+                                >
+                                <span class="text-sm font-medium text-slate-700">Laki-laki</span>
+                            </label>
+                            <label class="flex-1 min-w-[125px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-300 hover:border-brandPurple cursor-pointer transition bg-white">
+                                <input 
+                                    type="radio" 
+                                    name="gender" 
+                                    value="Perempuan" 
+                                    class="w-4 h-4 text-brandPurple accent-[#6347D1] cursor-pointer"
+                                    required
+                                >
+                                <span class="text-sm font-medium text-slate-700">Perempuan</span>
+                            </label>
+                        </div>
+                        <p id="genderError" class="hidden text-xs font-medium text-red-600 mt-1"></p>
+                    </div>
+
+                    <!-- Field 10: Alamat E-mail (Text Box + Helper Text Sesuai Soal) -->
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            Alamat E-mail <span class="text-brandCoral">*</span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email"
+                            placeholder="nama.kamu@email.com"
+                            autocomplete="email"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition"
+                            required
+                        >
+                        <!-- Penjelasan wajib dari studi kasus -->
+                        <p class="text-[11.5px] leading-relaxed text-slate-500 mt-1.5 bg-amber-50/90 border border-amber-200/80 rounded-lg p-2">
+                            <span class="font-semibold text-amber-800">Catatan:</span> Gunakan alamat e-mail yang sudah kamu miliki sebelumnya, karena <strong>asyikngobrol.com</strong> belum memberikan layanan e-mail gratis saat ini.
+                        </p>
+                        <p id="emailError" class="hidden text-xs font-medium text-red-600 mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- BARIS 6: Pekerjaan & Minat -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start pt-1">
+                    <!-- Field 11: Pekerjaan (Dropdown / Combo Box) -->
+                    <div>
+                        <label for="occupation" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            Pekerjaan <span class="text-brandCoral">*</span>
+                        </label>
+                        <select 
+                            id="occupation" 
+                            name="occupation"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brandPurple/30 focus:border-brandPurple transition cursor-pointer"
+                            required
+                        >
+                            <option value="Pelajar" selected>Pelajar</option>
+                            <option value="Mahasiswa">Mahasiswa</option>
+                            <option value="Karyawan">Karyawan</option>
+                            <option value="Wirausaha">Wirausaha</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                        <p class="text-xs text-slate-500 mt-1">Pilih aktivitas atau pekerjaanmu saat ini.</p>
+                    </div>
+
+                    <!-- Field 12: Minat (Multi-select Checkboxes dengan gaya pil interaktif) -->
+                    <div>
+                        <span class="block text-sm font-semibold text-slate-800 mb-1.5">
+                            Minat <span class="text-xs font-normal text-slate-500">(Boleh pilih lebih dari 1)</span>
+                        </span>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            <!-- Minat 1: Musik -->
+                            <div>
+                                <input type="checkbox" id="interestMusik" name="interests" value="Musik" class="sr-only interest-checkbox">
+                                <label for="interestMusik" class="interest-label flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 cursor-pointer hover:border-brandPurple transition select-none">
+                                    <span class="check-icon w-4 h-4 rounded border border-slate-300 flex items-center justify-center text-[10px] transition">✓</span>
+                                    <span>🎵 Musik</span>
+                                </label>
+                            </div>
+                            <!-- Minat 2: Film -->
+                            <div>
+                                <input type="checkbox" id="interestFilm" name="interests" value="Film" class="sr-only interest-checkbox">
+                                <label for="interestFilm" class="interest-label flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 cursor-pointer hover:border-brandPurple transition select-none">
+                                    <span class="check-icon w-4 h-4 rounded border border-slate-300 flex items-center justify-center text-[10px] transition">✓</span>
+                                    <span>🎬 Film</span>
+                                </label>
+                            </div>
+                            <!-- Minat 3: Buku -->
+                            <div>
+                                <input type="checkbox" id="interestBuku" name="interests" value="Buku" class="sr-only interest-checkbox">
+                                <label for="interestBuku" class="interest-label flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 cursor-pointer hover:border-brandPurple transition select-none">
+                                    <span class="check-icon w-4 h-4 rounded border border-slate-300 flex items-center justify-center text-[10px] transition">✓</span>
+                                    <span>📚 Buku</span>
+                                </label>
+                            </div>
+                            <!-- Minat 4: Belanja -->
+                            <div>
+                                <input type="checkbox" id="interestBelanja" name="interests" value="Belanja" class="sr-only interest-checkbox">
+                                <label for="interestBelanja" class="interest-label flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 cursor-pointer hover:border-brandPurple transition select-none">
+                                    <span class="check-icon w-4 h-4 rounded border border-slate-300 flex items-center justify-center text-[10px] transition">✓</span>
+                                    <span>🛍️ Belanja</span>
+                                </label>
+                            </div>
+                            <!-- Minat 5: Olahraga -->
+                            <div>
+                                <input type="checkbox" id="interestOlahraga" name="interests" value="Olahraga" class="sr-only interest-checkbox">
+                                <label for="interestOlahraga" class="interest-label flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 cursor-pointer hover:border-brandPurple transition select-none">
+                                    <span class="check-icon w-4 h-4 rounded border border-slate-300 flex items-center justify-center text-[10px] transition">✓</span>
+                                    <span>⚽ Olahraga</span>
+                                </label>
+                            </div>
+                            <!-- Minat 6: Wisata -->
+                            <div>
+                                <input type="checkbox" id="interestWisata" name="interests" value="Wisata" class="sr-only interest-checkbox">
+                                <label for="interestWisata" class="interest-label flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-700 cursor-pointer hover:border-brandPurple transition select-none">
+                                    <span class="check-icon w-4 h-4 rounded border border-slate-300 flex items-center justify-center text-[10px] transition">✓</span>
+                                    <span>✈️ Wisata</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Garis Pemisah Halus -->
+                <hr class="border-slate-200/80 my-2">
+
+                <!-- BARIS 7: Newsletter & Persetujuan Syarat & Ketentuan -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+                    <!-- Field 13: Pilihan Newsletter (Interactive Toggle Switch) -->
+                    <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4">
+                        <span class="block text-sm font-semibold text-slate-800 mb-2">
+                            Newsletter Rutin
+                        </span>
+                        <label for="newsletterToggle" class="flex items-start gap-3 cursor-pointer select-none">
+                            <div class="relative inline-flex items-center mt-0.5">
+                                <input type="checkbox" id="newsletterToggle" name="newsletter" class="sr-only peer" checked>
+                                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brandPurple/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brandPurple"></div>
+                            </div>
+                            <span class="text-xs sm:text-sm text-slate-600 leading-snug">
+                                Saya ingin mendapatkan <strong>newsletter rutin</strong> seputar info hiburan &amp; komunitas dari <span class="text-brandPurple font-medium">asyikngobrol.com</span>.
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Field 14: Persetujuan Syarat & Ketentuan Keanggotaan -->
+                    <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-4">
+                        <span class="block text-sm font-semibold text-slate-800 mb-2">
+                            Syarat &amp; Ketentuan <span class="text-brandCoral">*</span>
+                        </span>
+                        <label for="termsCheckbox" class="flex items-start gap-3 cursor-pointer select-none">
+                            <input 
+                                type="checkbox" 
+                                id="termsCheckbox" 
+                                name="terms"
+                                class="mt-0.5 w-4 h-4 rounded border-slate-300 text-brandPurple accent-[#6347D1] cursor-pointer"
+                                required
+                            >
+                            <span class="text-xs sm:text-sm text-slate-600 leading-snug">
+                                Dengan mengirimkan pendaftaran ini, saya menyatakan setuju akan 
+                                <button type="button" id="openTermsBtn" class="text-brandCoral font-semibold underline hover:text-brandCoralDark focus:outline-none">
+                                    Syarat &amp; Ketentuan
+                                </button> 
+                                keanggotaan <strong>asyikngobrol.com</strong>.
+                            </span>
+                        </label>
+                        <p id="termsError" class="hidden text-xs font-medium text-red-600 mt-1.5"></p>
+                    </div>
+                </div>
+
+                <!-- BARIS 8: Pernyataan Privasi & Tombol Aksi (Submit & Reset) -->
+                <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <!-- Pernyataan Penghargaan Privasi Anggota & Link Kebijakan Privasi -->
+                    <div class="text-xs text-slate-600 max-w-md leading-relaxed">
+                        <p class="font-semibold text-slate-800 mb-0.5">🔒 Komitmen Privasi Anggota</p>
+                        <p>
+                            <strong>asyikngobrol.com</strong> sangat menghargai privasi setiap anggota dan menjaga kerahasiaan data pribadimu. Baca selengkapnya pada 
+                            <button type="button" id="openPrivacyBtn" class="text-brandCoral font-semibold underline hover:text-brandCoralDark focus:outline-none">
+                                Kebijakan Privasi (Privacy Policy)
+                            </button>.
+                        </p>
+                    </div>
+
+                    <!-- Tombol Reset & Tombol Submit Utama -->
+                    <div class="flex items-center gap-3 self-stretch sm:self-auto">
+                        <button 
+                            type="button" 
+                            id="resetFormBtn"
+                            class="px-4 py-3 rounded-full border border-slate-300 text-slate-600 hover:bg-slate-100 hover:text-slate-800 text-sm font-semibold transition cursor-pointer"
+                        >
+                            Reset Form
+                        </button>
+                        <button 
+                            type="submit" 
+                            id="submitBtn"
+                            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-gradient-to-r from-[#FF7575] to-[#FF5757] hover:from-[#FF6363] hover:to-[#EE4545] text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-rose-500/25 active:scale-[0.98] transition cursor-pointer"
+                        >
+                            <span>Daftar Sekarang!</span>
+                            <span class="w-6 h-6 rounded-full bg-brandPurple text-white flex items-center justify-center text-xs shadow-inner">
+                                ➜
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Footer Halaman -->
+        <footer class="text-center text-xs text-slate-400 mt-6">
+            &copy; 2026 Ngobrol.com (asyikngobrol.com) &bull; Prototipe Antarmuka Kuliah Interaksi Manusia dan Komputer (IMK)
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: SYARAT & KETENTUAN KEANGGOTAAN                               -->
+    <!-- ===================================================================== -->
+    <div id="termsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-indigo-100 animate-fadeIn">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="termsModalTitle" class="font-display text-lg font-bold text-brandPurple">
+                    📜 Syarat &amp; Ketentuan Keanggotaan
+                </h3>
+                <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold cursor-pointer" data-target="termsModal">
+                    ✕
+                </button>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-600 space-y-2.5 max-h-72 overflow-y-auto pr-1 leading-relaxed">
+                <p>Selamat datang di <strong>Ngobrol.com (asyikngobrol.com)</strong>. Dengan mendaftar menjadi anggota, kamu menyetujui ketentuan berikut:</p>
+                <ol class="list-decimal pl-5 space-y-1.5">
+                    <li><strong>Etika Berkomunitas:</strong> Anggota wajib menjaga kesopanan saat berdiskusi online, mengirim chat, maupun berbagi e-card gratis. Dilarang menyebarkan ujaran kebencian, perundungan (cyberbullying), atau spam.</li>
+                    <li><strong>Keamanan Akun:</strong> User ID dan kata sandi adalah tanggung jawab pribadi masing-masing anggota.</li>
+                    <li><strong>Alamat E-mail Valid:</strong> Karena layanan e-mail gratis asyikngobrol.com belum tersedia, anggota wajib menggunakan alamat e-mail aktif yang sudah dimiliki sebelumnya untuk keperluan notifikasi akun.</li>
+                    <li><strong>Konten Hiburan:</strong> Seluruh artikel hiburan dan fasilitas komunitas digunakan untuk tujuan positif dan edukatif bagi kalangan remaja (ABG).</li>
+                </ol>
+            </div>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" id="acceptTermsFromModal" class="px-5 py-2.5 rounded-full bg-brandPurple hover:bg-brandPurpleDark text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    Saya Mengerti &amp; Setuju
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: KEBIJAKAN PRIVASI (PRIVACY POLICY)                           -->
+    <!-- ===================================================================== -->
+    <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-indigo-100">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="privacyModalTitle" class="font-display text-lg font-bold text-brandPurple">
+                    🔒 Kebijakan Privasi (Privacy Policy)
+                </h3>
+                <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold cursor-pointer" data-target="privacyModal">
+                    ✕
+                </button>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-600 space-y-2.5 max-h-72 overflow-y-auto pr-1 leading-relaxed">
+                <p><strong>asyikngobrol.com</strong> menghargai privasi setiap anggota dan berkomitmen melindungi informasi pribadimu:</p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Penggunaan Data:</strong> Data seperti nama, tanggal lahir, lokasi, dan minat digunakan untuk mempersonalisasi rekomendasi berita hiburan, topik diskusi, dan layanan e-card gratis.</li>
+                    <li><strong>Tidak Diperjualbelikan:</strong> Kami tidak pernah menjual atau menyewakan alamat e-mail maupun identitas pribadimu kepada pihak ketiga tanpa izin.</li>
+                    <li><strong>Kontrol Newsletter:</strong> Kamu dapat mengaktifkan atau menonaktifkan langganan newsletter rutin kapan saja melalui pengaturan akun.</li>
+                </ul>
+            </div>
+            <div class="mt-5 flex justify-end">
+                <button type="button" class="close-modal-btn px-5 py-2.5 rounded-full bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition cursor-pointer" data-target="privacyModal">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: RINGKASAN HASIL PENDAFTARAN (FEEDBACK KONFIRMASI IMK)        -->
+    <!-- ===================================================================== -->
+    <div id="successModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-indigo-100">
+            <div class="text-center mb-4">
+                <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto mb-2.5 shadow-xs">
+                    🎉
+                </div>
+                <h3 id="successModalTitle" class="font-display text-xl font-extrabold text-slate-800">
+                    Pendaftaran Berhasil!
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                    Selamat bergabung di komunitas seru <strong>asyikngobrol.com</strong>! Berikut ringkasan data keanggotaanmu:
+                </p>
+            </div>
+
+            <!-- Kartu Ringkasan Data Input Pengguna -->
+            <div id="summaryContent" class="bg-softBg/80 border border-indigo-100 rounded-2xl p-4 text-xs sm:text-sm space-y-2 text-slate-700 max-h-72 overflow-y-auto">
+                <!-- Diisi secara dinamis oleh JavaScript saat submit berhasil -->
+            </div>
+
+            <div class="mt-5 flex flex-col sm:flex-row justify-end gap-2.5">
+                <button type="button" class="close-modal-btn px-5 py-2.5 rounded-full bg-brandPurple hover:bg-brandPurpleDark text-white text-xs sm:text-sm font-semibold transition cursor-pointer text-center" data-target="successModal">
+                    Selesai &amp; Kembali ke Halaman
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: LOGIKA INTERAKTIF, POPULASI DROPDOWN & VALIDASI IMK       -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Populasi Dropdown Tanggal (1-31) dan Tahun (1995-2015)
+            const daySelect = document.getElementById('birthDay');
+            const yearSelect = document.getElementById('birthYear');
+
+            for (let d = 1; d <= 31; d++) {
+                const option = document.createElement('option');
+                const formatted = d < 10 ? `0${d}` : `${d}`;
+                option.value = formatted;
+                option.textContent = formatted;
+                daySelect.appendChild(option);
+            }
+
+            for (let y = 2015; y >= 1995; y--) {
+                const option = document.createElement('option');
+                option.value = y;
+                option.textContent = y;
+                yearSelect.appendChild(option);
+            }
+
+            // 2. Fitur Show / Hide Kata Sandi (Sinkron antara Switch atas & Ikon Mata)
+            const passwordInput = document.getElementById('password');
+            const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+            const eyeIconBtn = document.getElementById('eyeIconBtn');
+            const toggleSwitchTrack = document.getElementById('toggleSwitchTrack');
+            const toggleSwitchKnob = document.getElementById('toggleSwitchKnob');
+            const togglePasswordText = document.getElementById('togglePasswordText');
+            const eyeOffIcon = document.getElementById('eyeOffIcon');
+            const eyeOnIcon = document.getElementById('eyeOnIcon');
+
+            function togglePasswordVisibility() {
+                const isHidden = passwordInput.type === 'password';
+                passwordInput.type = isHidden ? 'text' : 'password';
+
+                if (isHidden) {
+                    toggleSwitchTrack.classList.remove('bg-slate-300');
+                    toggleSwitchTrack.classList.add('bg-brandPurple');
+                    toggleSwitchKnob.classList.add('translate-x-4');
+                    togglePasswordText.textContent = 'Sembunyikan';
+                    eyeOffIcon.classList.add('hidden');
+                    eyeOnIcon.classList.remove('hidden');
+                } else {
+                    toggleSwitchTrack.classList.add('bg-slate-300');
+                    toggleSwitchTrack.classList.remove('bg-brandPurple');
+                    toggleSwitchKnob.classList.remove('translate-x-4');
+                    togglePasswordText.textContent = 'Tampilkan';
+                    eyeOffIcon.classList.remove('hidden');
+                    eyeOnIcon.classList.add('hidden');
+                }
+            }
+
+            togglePasswordBtn.addEventListener('click', togglePasswordVisibility);
+            eyeIconBtn.addEventListener('click', togglePasswordVisibility);
+
+            // 3. Indikator Kekuatan Kata Sandi Real-time (Feedback Langsung IMK)
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthLabel = document.getElementById('strengthLabel');
+
+            passwordInput.addEventListener('input', () => {
+                const val = passwordInput.value;
+                let score = 0;
+                if (val.length >= 6) score++;
+                if (val.length >= 8 && /[A-Z]/.test(val)) score++;
+                if (/[0-9]/.test(val) && /[^A-Za-z0-9]/.test(val)) score++;
+
+                if (val.length === 0) {
+                    strengthBar.style.width = '0%';
+                    strengthLabel.textContent = 'Kekuatan sandi';
+                    strengthLabel.className = 'text-[11px] font-medium text-slate-400';
+                } else if (score <= 1) {
+                    strengthBar.style.width = '33%';
+                    strengthBar.className = 'h-full bg-red-400 transition-all duration-300';
+                    strengthLabel.textContent = 'Lemah';
+                    strengthLabel.className = 'text-[11px] font-semibold text-red-500';
+                } else if (score === 2) {
+                    strengthBar.style.width = '66%';
+                    strengthBar.className = 'h-full bg-amber-400 transition-all duration-300';
+                    strengthLabel.textContent = 'Sedang';
+                    strengthLabel.className = 'text-[11px] font-semibold text-amber-600';
+                } else {
+                    strengthBar.style.width = '100%';
+                    strengthBar.className = 'h-full bg-emerald-500 transition-all duration-300';
+                    strengthLabel.textContent = 'Kuat!';
+                    strengthLabel.className = 'text-[11px] font-semibold text-emerald-600';
+                }
+            });
+
+            // 4. Pencegahan Error (Error Prevention): Kode Pos hanya menerima angka
+            const postalCodeInput = document.getElementById('postalCode');
+            postalCodeInput.addEventListener('input', () => {
+                postalCodeInput.value = postalCodeInput.value.replace(/\D/g, '');
+            });
+
+            // 5. Kontrol Modal Interaktif (Syarat & Ketentuan, Kebijakan Privasi, Sukses)
+            function openModal(modalId) {
+                document.getElementById(modalId).classList.remove('hidden');
+            }
+            function closeModal(modalId) {
+                document.getElementById(modalId).classList.add('hidden');
+            }
+
+            document.getElementById('openTermsBtn').addEventListener('click', () => openModal('termsModal'));
+            document.getElementById('openPrivacyBtn').addEventListener('click', () => openModal('privacyModal'));
+
+            document.getElementById('acceptTermsFromModal').addEventListener('click', () => {
+                document.getElementById('termsCheckbox').checked = true;
+                document.getElementById('termsError').classList.add('hidden');
+                closeModal('termsModal');
+            });
+
+            document.querySelectorAll('.close-modal-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    closeModal(btn.getAttribute('data-target'));
+                });
+            });
+
+            // Tutup modal jika area gelap di luar kotak diklik
+            ['termsModal', 'privacyModal', 'successModal'].forEach(id => {
+                const modalEl = document.getElementById(id);
+                modalEl.addEventListener('click', (e) => {
+                    if (e.target === modalEl) closeModal(id);
+                });
+            });
+
+            // 6. Helper Validasi Pesan Error Inline
+            function showError(elementId, message, inputEl = null) {
+                const errEl = document.getElementById(elementId);
+                errEl.textContent = message;
+                errEl.classList.remove('hidden');
+                if (inputEl) {
+                    inputEl.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                }
+            }
+
+            function clearErrors() {
+                document.querySelectorAll('[id$="Error"]').forEach(el => {
+                    el.textContent = '';
+                    el.classList.add('hidden');
+                });
+                document.querySelectorAll('input, select').forEach(el => {
+                    el.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+                });
+            }
+
+            // 7. Tombol Reset Form
+            const form = document.getElementById('registrationForm');
+            document.getElementById('resetFormBtn').addEventListener('click', () => {
+                form.reset();
+                clearErrors();
+                strengthBar.style.width = '0%';
+                strengthLabel.textContent = 'Kekuatan sandi';
+                strengthLabel.className = 'text-[11px] font-medium text-slate-400';
+                if (passwordInput.type === 'text') togglePasswordVisibility();
+            });
+
+            // 8. Validasi & Submit Formulir Pendaftaran
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                clearErrors();
+                let isValid = true;
+                let firstInvalidEl = null;
+
+                const userIdEl = document.getElementById('userId');
+                const fullNameEl = document.getElementById('fullName');
+                const birthMonthEl = document.getElementById('birthMonth');
+                const cityEl = document.getElementById('city');
+                const provinceEl = document.getElementById('province');
+                const countryEl = document.getElementById('country');
+                const emailEl = document.getElementById('email');
+                const occupationEl = document.getElementById('occupation');
+                const genderChecked = document.querySelector('input[name="gender"]:checked');
+                const termsEl = document.getElementById('termsCheckbox');
+
+                // Validasi User ID
+                const userIdVal = userIdEl.value.trim();
+                if (userIdVal.length < 4) {
+                    showError('userIdError', 'User ID minimal terdiri dari 4 karakter.', userIdEl);
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || userIdEl;
+                } else if (/\s/.test(userIdVal)) {
+                    showError('userIdError', 'User ID tidak boleh mengandung spasi.', userIdEl);
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || userIdEl;
+                }
+
+                // Validasi Password
+                if (passwordInput.value.length < 6) {
+                    showError('passwordError', 'Kata sandi minimal harus 6 karakter.', passwordInput);
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || passwordInput;
+                }
+
+                // Validasi Nama Lengkap
+                if (!fullNameEl.value.trim()) {
+                    showError('fullNameError', 'Nama lengkap wajib diisi.', fullNameEl);
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || fullNameEl;
+                }
+
+                // Validasi Tanggal Lahir
+                if (!daySelect.value || !birthMonthEl.value || !yearSelect.value) {
+                    showError('dobError', 'Lengkapi tanggal, bulan, dan tahun lahirmu.');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || daySelect;
+                }
+
+                // Validasi Kota
+                if (!cityEl.value.trim()) {
+                    showError('cityError', 'Alamat kota wajib diisi.', cityEl);
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || cityEl;
+                }
+
+                // Validasi Provinsi
+                if (!provinceEl.value) {
+                    showError('provinceError', 'Silakan pilih provinsi atau negara bagian.', provinceEl);
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || provinceEl;
+                }
+
+                // Validasi Kode Pos
+                if (postalCodeInput.value.trim().length < 4) {
+                    showError('postalCodeError', 'Masukkan kode pos yang valid (minimal 4 angka).', postalCodeInput);
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || postalCodeInput;
+                }
+
+                // Validasi Jenis Kelamin
+                if (!genderChecked) {
+                    showError('genderError', 'Pilih salah satu jenis kelamin.');
+                    isValid = false;
+                }
+
+                // Validasi Email
+                const emailVal = emailEl.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailVal)) {
+                    showError('emailError', 'Masukkan alamat e-mail aktif yang valid (contoh: nama@domain.com).', emailEl);
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || emailEl;
+                }
+
+                // Validasi Persetujuan Syarat & Ketentuan
+                if (!termsEl.checked) {
+                    showError('termsError', 'Kamu harus menyetujui Syarat & Ketentuan keanggotaan terlebih dahulu.');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || termsEl;
+                }
+
+                if (!isValid) {
+                    if (firstInvalidEl) firstInvalidEl.focus();
+                    return;
+                }
+
+                // Kumpulkan data minat yang dicentang
+                const selectedInterests = Array.from(document.querySelectorAll('input[name="interests"]:checked'))
+                    .map(cb => cb.value);
+                const interestsText = selectedInterests.length > 0 ? selectedInterests.join(', ') : 'Belum ada minat dipilih';
+                const newsletterStatus = document.getElementById('newsletterToggle').checked 
+                    ? 'Ya, berlangganan newsletter rutin' 
+                    : 'Tidak berlangganan';
+
+                // Render ringkasan data ke Modal Konfirmasi
+                const summaryHTML = `
+                    <div class="flex justify-between gap-3 border-b border-indigo-100 pb-1.5">
+                        <span class="text-slate-500">User ID:</span>
+                        <span class="font-bold text-brandPurple text-right">${escapeHTML(userIdVal)}</span>
+                    </div>
+                    <div class="flex justify-between gap-3 border-b border-indigo-100 pb-1.5">
+                        <span class="text-slate-500">Nama Lengkap:</span>
+                        <span class="font-semibold text-slate-800 text-right">${escapeHTML(fullNameEl.value.trim())}</span>
+                    </div>
+                    <div class="flex justify-between gap-3 border-b border-indigo-100 pb-1.5">
+                        <span class="text-slate-500">Tanggal Lahir:</span>
+                        <span class="font-semibold text-slate-800 text-right">${daySelect.value} ${birthMonthEl.value} ${yearSelect.value}</span>
+                    </div>
+                    <div class="flex justify-between gap-3 border-b border-indigo-100 pb-1.5">
+                        <span class="text-slate-500">Domisili:</span>
+                        <span class="font-semibold text-slate-800 text-right">${escapeHTML(cityEl.value.trim())}, ${provinceEl.value}, ${countryEl.value} (${postalCodeInput.value})</span>
+                    </div>
+                    <div class="flex justify-between gap-3 border-b border-indigo-100 pb-1.5">
+                        <span class="text-slate-500">Jenis Kelamin:</span>
+                        <span class="font-semibold text-slate-800 text-right">${genderChecked.value}</span>
+                    </div>
+                    <div class="flex justify-between gap-3 border-b border-indigo-100 pb-1.5">
+                        <span class="text-slate-500">E-mail Terdaftar:</span>
+                        <span class="font-semibold text-slate-800 text-right">${escapeHTML(emailVal)}</span>
+                    </div>
+                    <div class="flex justify-between gap-3 border-b border-indigo-100 pb-1.5">
+                        <span class="text-slate-500">Pekerjaan:</span>
+                        <span class="font-semibold text-slate-800 text-right">${occupationEl.value}</span>
+                    </div>
+                    <div class="flex justify-between gap-3 border-b border-indigo-100 pb-1.5">
+                        <span class="text-slate-500">Minat:</span>
+                        <span class="font-semibold text-brandPurple text-right">${escapeHTML(interestsText)}</span>
+                    </div>
+                    <div class="flex justify-between gap-3">
+                        <span class="text-slate-500">Newsletter:</span>
+                        <span class="font-semibold text-slate-800 text-right">${newsletterStatus}</span>
+                    </div>
+                `;
+
+                document.getElementById('summaryContent').innerHTML = summaryHTML;
+                openModal('successModal');
+            });
+
+            // Helper keamanan dasar mencegah XSS pada tampilan ringkasan
+            function escapeHTML(str) {
+                return str.replace(/[&<>"']/g, match => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                }[match]));
+            }
+        });
+    </script>
+</body>
+</html>
+```
